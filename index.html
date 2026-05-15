@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตั้งใจทำมาให้เลยนะ 🥺</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #E3F2FD; /* สีน้ำเงิน Williams Racing */
+            font-family: 'Kanit', sans-serif;
+            overflow: hidden;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        .page {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            max-width: 85%;
+            animation: fadeIn 1s;
+        }
+
+        #introPage { display: block; } 
+
+        h1 { color: #1565C0; line-height: 1.5; margin-bottom: 10px; }
+        p { color: #546E7A; font-size: 1.1rem; margin-top: 5px; }
+
+        .btn-primary {
+            padding: 12px 40px;
+            font-size: 1.2rem;
+            background-color: #1976D2;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        .btn-primary:hover { transform: scale(1.05); }
+
+        .btn-container { 
+            position: relative; 
+            width: 100%; 
+            height: 150px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            margin: 20px auto; 
+        }
+        
+        .game-btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.2s ease;
+            position: absolute;
+        }
+
+        .yes-style { background-color: #4CAF50; color: white; transform: translateX(-75px); }
+        .no-style { background-color: #F44336; color: white; transform: translateX(75px); }
+
+        .heart-text { color: #D81B60; font-weight: 600; font-size: 1.3rem; margin: 15px 0; line-height: 1.6; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="introPage" class="page">
+        <h1>อยากให้เราดีกันแล้วคับ...</h1>
+        <p>เลยนั่งเขียนอันนี้มาให้ ลองเล่นดูนะ<br>ถ้ากดไม่ได้ห้ามโกรธไอเพิ่มนะ 🥺</p>
+        <button class="btn-primary" onclick="showPage('gamePage1')">กดเล่นตรงนี้</button>
+    </div>
+
+    <div id="gamePage1" class="page">
+        <h1>แบ้งยังชอบไออยู่มั้ยคับ?</h1>
+        <div class="btn-container">
+            <button class="game-btn yes-style" onclick="showPage('gamePage2')">ชอบคับ</button>
+            <button id="noBtn1" class="game-btn no-style" onmouseover="moveButton('noBtn1')">ไม่!</button>
+        </div>
+    </div>
+
+    <div id="gamePage2" class="page">
+        <h1 style="font-size: 2.5rem;">เย้! ❤️</h1>
+        <div class="heart-text">
+            ไม่มีแบ้งแล้วไอเหี่ยวเฉาเหมือนต้นไม้ขาดน้ำเลยคับ...
+        </div>
+        <h1>แล้ว... คิดถึงไอมั้ยคับ? 🥺</h1>
+        <div class="btn-container">
+            <button class="game-btn yes-style" onclick="showPage('reconcilePage')">คิดถึงคับ</button>
+            <button id="noBtn2" class="game-btn no-style" onmouseover="moveButton('noBtn2')">ไม่เล้ยย</button>
+        </div>
+    </div>
+
+    <div id="reconcilePage" class="page">
+        <h1 style="font-size: 2rem;">ดีใจเลยคับ 🥰</h1>
+        <p class="heart-text">ไอขอโทษจริงๆ นะคับที่ทำให้แบ้งรู้สึกว่ามันไม่ชัดเจนเลย ไอคิดน้อยไปจริงๆ คับ ไอรู้สึกผิดมากๆ เลย</p>
+        <h1>แบ้งจะคืนดีกับไอมั้ยคับ? 🥺🤏</h1>
+        <div class="btn-container">
+            <button class="game-btn yes-style" onclick="showPage('finalPage')">คืนดีคับ</button>
+            <button id="noBtn3" class="game-btn no-style" onmouseover="moveButton('noBtn3')">ยังก่อน</button>
+        </div>
+    </div>
+
+    <div id="finalPage" class="page" style="animation: bounceIn 0.8s;">
+        <h1 style="font-size: 3rem;">เย้! ❤️</h1>
+        <p style="font-size: 1.5rem;">กลับมาคุยกันแล้วก็เล่นเกมด้วยกันนะคับ</p>
+        <p class="heart-text">ไอเฉาจะตายแล้วคับตอนไม่มีแบ้ง 🥺</p>
+        <p style="color: #546E7A; margin-bottom: 20px;">
+            ไอเอาแต่นอนอย่างเดียวเลยคับ เล่นเกมอะไรก็คิดถึงแบ้งไปหมดเลย<br>
+            คิดถึงแบ้งมากๆ เลยคับ หายโกรธไอแล้วทักมาบอกไอหน่อยนะคับ...
+        </p>
+        
+        <button class="btn-primary" onclick="alert('รีบมาหาไอในแชทเลยนะคับ! 🥺')">ส่งสัญญาณบอกไอหน่อย ✨</button>
+        
+        <p style="font-size: 0.9rem; color: #90A4AE; margin-top: 20px;">
+            ไม่มีแบ้งแล้ว ไอเล่นไม่สนุกจนไม่เล่นเลยคับ
+        </p>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.style.display = 'none');
+            
+            const targetPage = document.getElementById(pageId);
+            targetPage.style.display = 'block';
+
+            // เปลี่ยนสีพื้นหลังให้สดใสขึ้นเรื่อยๆ
+            if (pageId === 'gamePage2' || pageId === 'reconcilePage' || pageId === 'finalPage') {
+                document.body.style.backgroundColor = '#FFF9C4';
+            } else {
+                document.body.style.backgroundColor = '#E3F2FD';
+            }
+        }
+
+        function moveButton(btnId) {
+            const btn = document.getElementById(btnId);
+            const padding = 80;
+            const x = Math.random() * (window.innerWidth - btn.clientWidth - padding);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight - padding);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+    
+</body>
+</html>
